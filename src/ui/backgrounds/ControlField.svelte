@@ -141,8 +141,9 @@
 </script>
 
 <label class="background-field" {hidden} data-disabled={blocked}>
-  <span class="background-field__label" id={`${id}-label`}>{control.label}</span
-  >
+  <span class="background-field__label" id={`${id}-label`}>
+    {control.label}
+  </span>
   {#if control.type === "number"}
     <output class="background-field__value" for={id}>{value}</output>
     {#if adapter}
@@ -178,15 +179,15 @@
           touch = null;
         }}
       >
-        <span class="background-range-adapter__rail"
-          ><span
+        <span class="background-range-adapter__rail">
+          <span
             class="background-range-adapter__fill"
             style:width={`${String(Math.max(0, Math.min(100, numericControlPercentage(Number(value), control.min, control.max))))}%`}
           ></span><span
             class="background-range-adapter__thumb"
             style:left={`clamp(2.5px, ${String(Math.max(0, Math.min(100, numericControlPercentage(Number(value), control.min, control.max))))}%, calc(100% - 2.5px))`}
-          ></span></span
-        >
+          ></span>
+        </span>
       </div>
     {:else}
       <input
@@ -225,8 +226,10 @@
       class="background-color-error"
       id={`${id}-label-error`}
       hidden={!invalid}
-      aria-live="polite">Use #RRGGBB or #RRGGBBAA.</span
+      aria-live="polite"
     >
+      Use #RRGGBB or #RRGGBBAA.
+    </span>
     <input
       type="text"
       class="background-color-hex"
@@ -268,8 +271,10 @@
       }}
     >
       {#each control.options as option (option.value)}<option
-          value={option.value}>{option.label}</option
-        >{/each}
+          value={option.value}
+        >
+          {option.label}
+        </option>{/each}
     </select>
   {/if}
 </label>

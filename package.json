@@ -58,7 +58,7 @@
     "web-ext": "10.8.0"
   },
   "overrides": {
-    "basic-ftp": "6.2.3",
+    "basic-ftp": "6.2.4",
     "shell-quote": "1.12.0"
   }
 }

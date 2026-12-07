@@ -446,8 +446,10 @@
       onclick={() => {
         selectTab("presets");
       }}
-      onkeydown={tabKey}>Presets</button
+      onkeydown={tabKey}
     >
+      Presets
+    </button>
     <button
       class="dock__seg-btn segmented-btn"
       class:is-active={selectedTab === "custom"}
@@ -461,8 +463,10 @@
       onclick={() => {
         selectTab("custom");
       }}
-      onkeydown={tabKey}>Custom</button
+      onkeydown={tabKey}
     >
+      Custom
+    </button>
   </div>
   <div
     id="font-panel-presets"
@@ -493,20 +497,25 @@
           onkeydown={(e: KeyboardEvent) => {
             cardKey(e, index);
           }}
-          ><span class="font-card__header"
-            ><span class="font-card__name">{value.label}</span><span
-              class="font-card__badge">{value.badge}</span
-            ></span
-          ><span class="font-card__sub"
-            >{value.display.name === "system-ui"
+        >
+          <span class="font-card__header">
+            <span class="font-card__name">{value.label}</span><span
+              class="font-card__badge"
+            >
+              {value.badge}
+            </span>
+          </span><span class="font-card__sub">
+            {value.display.name === "system-ui"
               ? "System Sans"
-              : value.display.name}</span
-          ><span
+              : value.display.name}
+          </span><span
             class="font-card__preview-sample"
             style:font-family={value.display.stack}
-            style:font-weight={value.displayWeight}>12:00 Preview</span
-          ></button
-        >{/each}
+            style:font-weight={value.displayWeight}
+          >
+            12:00 Preview
+          </span>
+        </button>{/each}
     </div>
     {#if error && !opened}
       <p class="control__hint" role="status">{error}</p>
@@ -534,13 +543,15 @@
         id="custom-font-retry"
         type="button"
         disabled={saving || loading || retrying}
-        onclick={retrySavedFonts}>{retrying ? "Retrying…" : "Retry"}</button
-      >{/if}
+        onclick={retrySavedFonts}
+      >
+        {retrying ? "Retrying…" : "Retry"}
+      </button>{/if}
     <div id="custom-font-controls" hidden={!opened}>
       <div class="custom-font__grid">
-        <label class="custom-font__field" for="custom-display-font"
-          >Display (clock)</label
-        ><input
+        <label class="custom-font__field" for="custom-display-font">
+          Display (clock)
+        </label><input
           class="control__input"
           id="custom-display-font"
           type="text"
@@ -564,9 +575,9 @@
         >
           {loading ? "Loading…" : preview ? "Ready" : ""}
         </p>
-        <label class="custom-font__field" for="custom-body-font"
-          >Interface (text)</label
-        ><input
+        <label class="custom-font__field" for="custom-body-font">
+          Interface (text)
+        </label><input
           class="control__input"
           id="custom-body-font"
           type="text"
@@ -591,8 +602,8 @@
           {loading ? "Loading…" : preview ? "Ready" : ""}
         </p>
       </div>
-      <datalist id="font-suggestions"
-        >{#each [...FONT_FAMILIES.map((font) => font.name), ...GOOGLE_FONT_SUGGESTIONS] as name (name)}<option
+      <datalist id="font-suggestions">
+        {#each [...FONT_FAMILIES.map((font) => font.name), ...GOOGLE_FONT_SUGGESTIONS] as name (name)}<option
             value={name}
             label={FONT_FAMILIES.find((font) => font.name === name)?.source ===
             "included"
@@ -600,8 +611,8 @@
               : FONT_FAMILIES.some((font) => font.name === name)
                 ? "System"
                 : "Google Fonts"}
-          ></option>{/each}</datalist
-      >
+          ></option>{/each}
+      </datalist>
     </div>
     <div id="custom-font-draft-actions" hidden={!opened}>
       <p
@@ -624,23 +635,29 @@
           type="button"
           aria-describedby="font-network-help"
           disabled={saving || loading || retrying}
-          onclick={() => load()}>Preview fonts</button
-        ><button
+          onclick={() => load()}
+        >
+          Preview fonts
+        </button><button
           class="btn"
           id="custom-font-apply"
           type="button"
           disabled={loading || retrying || !preview}
           aria-disabled={saving || loading || retrying || !preview}
-          onclick={apply}>Apply fonts</button
-        ><button
+          onclick={apply}
+        >
+          Apply fonts
+        </button><button
           class="btn btn--ghost"
           id="custom-font-cancel"
           type="button"
           disabled={saving}
           onclick={() => {
             cancel();
-          }}>Cancel</button
+          }}
         >
+          Cancel
+        </button>
       </div>
     </div>
   </div>

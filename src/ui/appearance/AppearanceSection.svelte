@@ -451,9 +451,9 @@
           class="control__row"
           class:presentation-row={preference.key === "settingsPresentation"}
         >
-          <span class="control__label" id={preference.id}
-            >{preference.label}</span
-          >
+          <span class="control__label" id={preference.id}>
+            {preference.label}
+          </span>
           <div
             class="dock__segmented segmented"
             role="radiogroup"
@@ -461,7 +461,8 @@
           >
             {#each preference.values as [value, label] (value)}<label
                 class="segmented-item"
-                ><input
+              >
+                <input
                   type="radio"
                   name={preference.key}
                   {value}
@@ -470,19 +471,18 @@
                   onchange={() => {
                     patch({ [preference.key]: value });
                   }}
-                /><span class="dock__seg-btn segmented-btn">{label}</span
-                ></label
-              >{/each}
+                /><span class="dock__seg-btn segmented-btn">{label}</span>
+              </label>{/each}
           </div>
         </div>
       </div>
     {/each}
     <div class="control">
       <div class="control__row">
-        <span class="control__label" id="effect-shortcut-label"
-          >Effect shortcut</span
-        ><label class="switch toggle"
-          ><input
+        <span class="control__label" id="effect-shortcut-label">
+          Effect shortcut
+        </span><label class="switch toggle">
+          <input
             type="checkbox"
             data-setting="showEffectShortcut"
             aria-labelledby="effect-shortcut-label"
@@ -490,10 +490,10 @@
             onchange={(e) => {
               patch({ showEffectShortcut: e.currentTarget.checked });
             }}
-          /><span class="toggle__track"
-            ><span class="toggle__thumb"></span></span
-          ></label
-        >
+          /><span class="toggle__track">
+            <span class="toggle__thumb"></span>
+          </span>
+        </label>
       </div>
     </div>
     <div class="control">
@@ -518,8 +518,10 @@
               }}
               onkeydown={(e: KeyboardEvent) => {
                 toneKey(e, index);
-              }}>{tone[0]?.toUpperCase()}{tone.slice(1)}</button
-            >{/each}
+              }}
+            >
+              {tone[0]?.toUpperCase()}{tone.slice(1)}
+            </button>{/each}
         </div>
       </div>
     </div>
@@ -527,8 +529,10 @@
       <div class="drawer__row">
         <span class="drawer__control-label">Glass Blur Intensity</span><span
           class="drawer__range-val"
-          id="modal-blur-val">{snapshot.settings.glassBlur}px</span
+          id="modal-blur-val"
         >
+          {snapshot.settings.glassBlur}px
+        </span>
       </div>
       <div class="drawer__range-row">
         <input
@@ -572,8 +576,10 @@
           onclick={() => {
             query = "";
             search?.focus();
-          }}>Clear</button
+          }}
         >
+          Clear
+        </button>
       </div>
       <p
         class="filter-status"
@@ -618,8 +624,10 @@
                   .querySelector<HTMLButtonElement>(`#theme-tab-${library}`)
                   ?.focus();
               }
-            }}>{tab === "presets" ? "Presets" : "Custom"}</button
+            }}
           >
+            {tab === "presets" ? "Presets" : "Custom"}
+          </button>
         {/each}
       </div>
       {#if library === "custom"}
@@ -630,8 +638,9 @@
             type="button"
             disabled={busy}
             onclick={(event) => open(undefined, event.currentTarget)}
-            >New theme</button
           >
+            New theme
+          </button>
           <button
             class="btn btn--ghost"
             id="custom-import"
@@ -639,8 +648,10 @@
             disabled={busy}
             onclick={() => {
               file.click();
-            }}>Import</button
+            }}
           >
+            Import
+          </button>
           <button
             class="btn btn--ghost"
             id="custom-export"
@@ -648,28 +659,35 @@
             disabled={busy}
             onclick={() => {
               exportFile();
-            }}>Export all</button
+            }}
           >
+            Export all
+          </button>
         </div>
       {/if}
       {#if deleteTarget}
         <div class="theme-exit-guard" role="alert">
-          <span>Delete {deleteTarget.name}? Midnight will become selected.</span
-          >
+          <span>
+            Delete {deleteTarget.name}? Midnight will become selected.
+          </span>
           <button
             class="btn"
             type="button"
             disabled={busy}
-            onclick={() => deleteTarget && remove(deleteTarget)}>Delete</button
+            onclick={() => deleteTarget && remove(deleteTarget)}
           >
+            Delete
+          </button>
           <button
             class="btn btn--ghost"
             type="button"
             disabled={busy}
             onclick={() => {
               deleteTarget = null;
-            }}>Cancel</button
+            }}
           >
+            Cancel
+          </button>
         </div>
       {/if}
       <div
@@ -704,14 +722,13 @@
                       ></i>{/each}
                   {:else}<i></i><i></i><i></i><i></i>{/if}
                 </span>
-                <span class="pick-card__info"
-                  ><span class="pick-card__name">{theme.name}</span><span
+                <span class="pick-card__info">
+                  <span class="pick-card__name">{theme.name}</span><span
                     class="theme-card__tone-badge"
-                    >{"paper" in theme
-                      ? themeTone(theme.paper)
-                      : theme.tone}</span
-                  ></span
-                >
+                  >
+                    {"paper" in theme ? themeTone(theme.paper) : theme.tone}
+                  </span>
+                </span>
               </span>
             </button>
             <div class="theme-card-actions">
@@ -722,8 +739,9 @@
                   aria-label={`Edit ${theme.name}`}
                   disabled={busy}
                   onclick={(event) => open(theme, event.currentTarget)}
-                  >Edit</button
                 >
+                  Edit
+                </button>
                 <button
                   class="btn btn--ghost theme-more"
                   type="button"
@@ -732,18 +750,21 @@
                   aria-expanded={menuId === theme.id}
                   disabled={busy}
                   onclick={(event) => toggleMenu(theme, event.currentTarget)}
-                  >⋯</button
                 >
+                  ⋯
+                </button>
               {:else}
                 <button
                   class="btn btn--ghost pick-card__edit"
                   type="button"
-                  aria-label={`Customize ${theme.name}`}
+                  aria-label="Customize {theme.name}"
                   disabled={busy}
                   onclick={(event) => {
                     customize(theme, event.currentTarget);
-                  }}>Customize</button
+                  }}
                 >
+                  Customize
+                </button>
               {/if}
             </div>
             {#if menuId === theme.id && "paper" in theme}
@@ -756,30 +777,37 @@
                   type="button"
                   role="menuitem"
                   onclick={() => open(theme, menuTrigger ?? undefined)}
-                  >Rename</button
                 >
+                  Rename
+                </button>
                 <button
                   type="button"
                   role="menuitem"
                   onclick={() => {
                     duplicate(theme, menuTrigger ?? undefined);
-                  }}>Duplicate</button
+                  }}
                 >
+                  Duplicate
+                </button>
                 <button
                   type="button"
                   role="menuitem"
                   onclick={() => {
                     closeMenu();
                     exportFile(theme.id);
-                  }}>Export</button
+                  }}
                 >
+                  Export
+                </button>
                 <button
                   type="button"
                   role="menuitem"
                   onclick={() => {
                     void requestDelete(theme);
-                  }}>Delete</button
+                  }}
                 >
+                  Delete
+                </button>
               </div>
             {/if}
           </div>
@@ -802,8 +830,10 @@
           })
         )
           cancel();
-      }}>← Back</button
+      }}
     >
+      ← Back
+    </button>
     <ThemeEditor
       {draft}
       editing={editingId !== null}
@@ -827,8 +857,10 @@
           id="custom-exit-save"
           type="button"
           disabled={busy || !themeDraft(draft) || !draft.name.trim()}
-          onclick={save}>Save</button
+          onclick={save}
         >
+          Save
+        </button>
         <button
           class="btn btn--ghost"
           id="custom-discard"
@@ -838,8 +870,10 @@
             const next = pendingExit;
             cancel(false);
             next?.();
-          }}>Discard</button
+          }}
         >
+          Discard
+        </button>
         <button
           class="btn btn--ghost"
           id="custom-keep-editing"
@@ -848,8 +882,10 @@
           onclick={() => {
             pendingExit = null;
             section.querySelector<HTMLInputElement>("#custom-name")?.focus();
-          }}>Keep editing</button
+          }}
         >
+          Keep editing
+        </button>
       </div>
     {/if}
     {#if editingId && !themes.some((theme) => theme.id === editingId)}
@@ -862,8 +898,10 @@
           draft = { ...draft, id: services.themes.createId() };
           editingId = null;
           void save();
-        }}>Save as new</button
+        }}
       >
+        Save as new
+      </button>
     {/if}
     {#if conflict}<button
         class="btn btn--ghost"
@@ -876,8 +914,10 @@
             })
           )
             cancel();
-        }}>Discard to reload</button
-      >{/if}
+        }}
+      >
+        Discard to reload
+      </button>{/if}
   {/if}
   <input
     bind:this={file}
@@ -907,7 +947,9 @@
           undo = false;
           clearTimeout(undoTimer);
         }
-      }}>Undo {deletedName}</button
+      }}
     >
+      Undo {deletedName}
+    </button>
   </div>
 </section>

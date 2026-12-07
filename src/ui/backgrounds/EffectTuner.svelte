@@ -102,8 +102,10 @@
     hidden={!snapshot.settings.showEffectShortcut ||
       open ||
       !tuningScope(snapshot.settings)}
-    onclick={onopen}>Effect settings</button
+    onclick={onopen}
   >
+    Effect settings
+  </button>
 {/if}
 <aside
   class="effect-tuner control-surface"
@@ -127,8 +129,10 @@
       id="effect-tuner-close"
       type="button"
       aria-label="Close tuning"
-      onclick={onclose}>×</button
+      onclick={onclose}
     >
+      ×
+    </button>
   </header>
   <div class="effect-tuner__body" id="effect-tuner-body">
     <div id="effect-tuner-feedback" bind:this={feedback}>
@@ -144,8 +148,10 @@
         hidden={!backgroundStatus.message && !backgroundStatus.filterMessage}
         onclick={() => {
           void onretry();
-        }}>Retry</button
+        }}
       >
+        Retry
+      </button>
       <p class="control__hint" hidden={!snapshot.error} role="status">
         {snapshot.error}
       </p>
@@ -154,8 +160,10 @@
         hidden={!snapshot.error}
         onclick={() => {
           void services.settings.retry().catch(() => {});
-        }}>Retry</button
+        }}
       >
+        Retry
+      </button>
     </div>
     <div id="effect-tuner-controls" bind:this={target}></div>
   </div>
@@ -164,7 +172,9 @@
       class="quiet-action effect-tuner__return"
       id="effect-tuner-return"
       type="button"
-      onclick={onreturn}>Return to Settings</button
+      onclick={onreturn}
     >
+      Return to Settings
+    </button>
   </div>
 </aside>

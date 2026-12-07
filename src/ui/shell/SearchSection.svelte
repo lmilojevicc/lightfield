@@ -105,8 +105,10 @@
           </div>
           <div class="engine-card__info">
             <span class="engine-card__name">{engine.name}</span><span
-              class="engine-card__badge">{engine.badge}</span
+              class="engine-card__badge"
             >
+              {engine.badge}
+            </span>
           </div>
           <span class="engine-card__radio" aria-hidden="true"></span>
         </label>

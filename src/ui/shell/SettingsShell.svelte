@@ -404,13 +404,14 @@
             stroke-linecap="round"
             stroke-linejoin="round"
             aria-hidden="true"
-            ><line x1="18" y1="6" x2="6" y2="18" /><line
+          >
+            <line x1="18" y1="6" x2="6" y2="18" /><line
               x1="6"
               y1="6"
               x2="18"
               y2="18"
-            /></svg
-          >
+            />
+          </svg>
         </button>
       </div>
     </header>
@@ -430,8 +431,10 @@
         hidden={snapshot.persistence.status !== "error"}
         onclick={() => {
           void services.settings.retry().catch(() => {});
-        }}>Retry</button
+        }}
       >
+        Retry
+      </button>
     </div>
 
     <div class="settings-layout modal__body">
@@ -462,10 +465,11 @@
               onkeydown={(event) => {
                 navKey(event, item.id);
               }}
-              ><SectionIcon category={item.id} /><span class="modal__tab-label"
-                >{item.label}</span
-              ></button
             >
+              <SectionIcon category={item.id} /><span class="modal__tab-label">
+                {item.label}
+              </span>
+            </button>
           {/each}
         </div>
       </nav>

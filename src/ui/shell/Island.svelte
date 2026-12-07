@@ -434,21 +434,25 @@
             bind:this={clockElement}
             datetime={now.toISOString()}
             aria-label={accessibleName}
-            >{#each Array.from(clockText) as character, index (index)}<span
-                class={character === ":" ? "clock-separator" : "clock-digit"}
-                aria-hidden="true">{character}</span
-              >{/each}</time
           >
+            {#each Array.from(clockText) as character, index (index)}<span
+                class={character === ":" ? "clock-separator" : "clock-digit"}
+                aria-hidden="true"
+              >
+                {character}
+              </span>{/each}
+          </time>
           <span
             class="island__ampm"
             id="island-ampm"
             aria-hidden="true"
             hidden={snapshot.settings.twentyFourHour}
-            >{now.getHours() < 12 ? "AM" : "PM"}</span
           >
-          <span class="island__date" id="island-date" hidden={!dateText}
-            >{dateText}</span
-          >
+            {now.getHours() < 12 ? "AM" : "PM"}
+          </span>
+          <span class="island__date" id="island-date" hidden={!dateText}>
+            {dateText}
+          </span>
         </button>
         <div
           class="island__divider"
@@ -476,8 +480,9 @@
             stroke-linecap="round"
             stroke-linejoin="round"
             aria-hidden="true"
-            ><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg
           >
+            <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
+          </svg>
           <span class="search-hint__text">Search</span>
           <kbd class="search-hint__kbd">/</kbd>
         </button>
@@ -497,24 +502,27 @@
           aria-live="polite"
           title={weather.title}
         >
-          <span class="weather__icon-wrap" id="island-weather-icon-wrap"
-            ><span
+          <span class="weather__icon-wrap" id="island-weather-icon-wrap">
+            <span
               class="weather__icon"
               id="island-weather-icon"
               aria-hidden="true"
               title={weather.description}
-              ><WeatherIcon code={weather.code} /></span
-            ></span
-          >
-          <span class="weather__temp" id="island-weather-temp"
-            >{weather.temperature}</span
-          >
+            >
+              <WeatherIcon code={weather.code} />
+            </span>
+          </span>
+          <span class="weather__temp" id="island-weather-temp">
+            {weather.temperature}
+          </span>
           <span
             class="weather__location"
             id="island-weather-location"
             hidden={!weather.location}
-            title={weather.location}>{weather.location}</span
+            title={weather.location}
           >
+            {weather.location}
+          </span>
         </div>
         <div
           class="island__divider island__divider--action"
@@ -538,10 +546,11 @@
             stroke-linecap="round"
             stroke-linejoin="round"
             aria-hidden="true"
-            ><path
-              d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"
-            /><circle cx="12" cy="12" r="3" /></svg
           >
+            <path
+              d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"
+            /><circle cx="12" cy="12" r="3" />
+          </svg>
         </button>
       </div>
 
@@ -565,8 +574,9 @@
           aria-label="Collapse search"
           title="Back (Esc)"
         >
-          <span class="search__time-mini" id="search-time-mini">{miniTime}</span
-          >
+          <span class="search__time-mini" id="search-time-mini">
+            {miniTime}
+          </span>
         </button>
         <div class="search__divider" aria-hidden="true"></div>
         <div class="search__form">
@@ -586,11 +596,11 @@
               <span class="engine-btn__icon" id="search-engine-icon">
                 <EngineIcon engine={snapshot.settings.searchEngine} size={16} />
               </span>
-              <span class="search__engine-tag" id="search-engine-tag"
-                >{SEARCH_ENGINES.find(
+              <span class="search__engine-tag" id="search-engine-tag">
+                {SEARCH_ENGINES.find(
                   (engine) => engine.id === snapshot.settings.searchEngine,
-                )?.name}</span
-              >
+                )?.name}
+              </span>
               <svg
                 class="engine-btn__chevron"
                 viewBox="0 0 24 24"
@@ -601,8 +611,10 @@
                 stroke-width="2"
                 stroke-linecap="round"
                 stroke-linejoin="round"
-                aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg
+                aria-hidden="true"
               >
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
             </button>
             <div
               class="search__engine-popover"
@@ -624,14 +636,15 @@
                     chooseEngine(engine.id);
                   }}
                 >
-                  <span class="engine-popover-item__icon"
-                    ><EngineIcon engine={engine.id} size={20} /></span
-                  >
+                  <span class="engine-popover-item__icon">
+                    <EngineIcon engine={engine.id} size={20} />
+                  </span>
                   <div class="engine-popover-item__info">
-                    <span class="engine-popover-item__name">{engine.name}</span
-                    ><span class="engine-popover-item__badge"
-                      >{engine.badge}</span
-                    >
+                    <span class="engine-popover-item__name">
+                      {engine.name}
+                    </span><span class="engine-popover-item__badge">
+                      {engine.badge}
+                    </span>
                   </div>
                   <svg
                     class="engine-popover-item__check"
@@ -640,16 +653,18 @@
                     height="14"
                     fill="none"
                     stroke="currentColor"
-                    stroke-width="2.5"><polyline points="20 6 9 17 4 12" /></svg
+                    stroke-width="2.5"
                   >
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
                 </button>
               {/each}
             </div>
           </div>
           <!-- Search Input -->
-          <label class="visually-hidden" for="search-input"
-            >Search the web</label
-          >
+          <label class="visually-hidden" for="search-input">
+            Search the web
+          </label>
           <input
             class="search__input"
             id="search-input"
@@ -682,13 +697,14 @@
               stroke-linecap="round"
               stroke-linejoin="round"
               aria-hidden="true"
-              ><line x1="18" y1="6" x2="6" y2="18" /><line
+            >
+              <line x1="18" y1="6" x2="6" y2="18" /><line
                 x1="6"
                 y1="6"
                 x2="18"
                 y2="18"
-              /></svg
-            >
+              />
+            </svg>
           </button>
         </div>
         <div class="search__divider" aria-hidden="true"></div>
@@ -710,10 +726,11 @@
             stroke-linecap="round"
             stroke-linejoin="round"
             aria-hidden="true"
-            ><path
-              d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"
-            /><circle cx="12" cy="12" r="3" /></svg
           >
+            <path
+              d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"
+            /><circle cx="12" cy="12" r="3" />
+          </svg>
         </button>
       </form>
     </div>
@@ -728,7 +745,8 @@
     !tuneAvailable ||
     overlayOpen}
   onclick={onOpenTuner}
-  ><!-- Lucide SlidersHorizontal 1.42.0; see THIRD_PARTY_NOTICES.md. --><svg
+>
+  <!-- Lucide SlidersHorizontal 1.42.0; see THIRD_PARTY_NOTICES.md. --><svg
     viewBox="0 0 24 24"
     width="16"
     height="16"
@@ -739,10 +757,11 @@
     stroke-linejoin="round"
     aria-hidden="true"
     focusable="false"
-    ><path d="M10 5H3" /><path d="M12 19H3" /><path d="M14 3v4" /><path
+  >
+    <path d="M10 5H3" /><path d="M12 19H3" /><path d="M14 3v4" /><path
       d="M16 17v4"
     /><path d="M21 12h-9" /><path d="M21 19h-5" /><path d="M21 5h-7" /><path
       d="M8 10v4"
-    /><path d="M8 12H3" /></svg
-  >Effect settings</button
->
+    /><path d="M8 12H3" />
+  </svg>Effect settings
+</button>

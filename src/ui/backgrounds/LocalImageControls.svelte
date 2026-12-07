@@ -139,11 +139,11 @@
   >
     <img class="local-image-thumb" alt="" bind:this={thumbnailImage} />
     <div class="local-image-label">
-      <strong id="local-image-name"
-        >{snapshot.settings.background === "local-image"
+      <strong id="local-image-name">
+        {snapshot.settings.background === "local-image"
           ? "Current image"
-          : "Saved image · not in use"}</strong
-      ><span class="control__hint">Original thumbnail</span>
+          : "Saved image · not in use"}
+      </strong><span class="control__hint">Original thumbnail</span>
     </div>
   </div>
   <input
@@ -165,8 +165,10 @@
       disabled={blocked}
       onclick={() => {
         void change("use");
-      }}>Use original image</button
+      }}
     >
+      Use original image
+    </button>
     <button
       class="btn"
       class:btn--ghost={!!image.assetId}
@@ -175,14 +177,15 @@
       disabled={blocked}
       title="Still JPEG, PNG or WebP, up to 32 MiB / 24 MP / 16,384 px per side. Replacing resets the filter to Original."
       onclick={dialog}
-      >{busy
+    >
+      {busy
         ? image.assetId
           ? "Replacing…"
           : "Adding…"
         : image.assetId
           ? "Replace…"
-          : "Add image…"}</button
-    >
+          : "Add image…"}
+    </button>
     <button
       class="btn btn--ghost"
       id="local-image-remove"
@@ -191,8 +194,10 @@
       disabled={blocked}
       onclick={() => {
         void change("remove");
-      }}>Remove</button
+      }}
     >
+      Remove
+    </button>
   </div>
   <p
     class="control__hint"
@@ -211,7 +216,8 @@
     hidden={!image.assetId ||
       snapshot.settings.background !== "local-image" ||
       !backgroundStatus.ready}
-    ><span>Fit</span><select
+  >
+    <span>Fit</span><select
       class="select"
       id="local-image-fit"
       value={image.fit}
@@ -219,11 +225,12 @@
       onchange={(e) => {
         void change(e.currentTarget.value === "contain" ? "contain" : "cover");
       }}
-      ><option value="cover">Fill screen</option><option value="contain"
-        >Show whole image</option
-      ></select
-    ></label
-  >
+    >
+      <option value="cover">Fill screen</option><option value="contain">
+        Show whole image
+      </option>
+    </select>
+  </label>
   <div
     data-background-grid="paper-images"
     id="paper-images-grid"
@@ -241,8 +248,10 @@
           href="https://github.com/paper-design/shaders"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Paper Shaders source repository">Source ↗</a
+          aria-label="Paper Shaders source repository"
         >
+          Source ↗
+        </a>
       </div>
       <select
         class="select"
@@ -253,11 +262,13 @@
         onchange={(e) => {
           void filter(e.currentTarget.value);
         }}
-        ><option value="none">Original</option
-        >{#each PAPER_IMAGE_FILTER_IDS as id (id)}<option value={id}
-            >{PAPER_IMAGE_FILTERS[id].name}</option
-          >{/each}</select
       >
+        <option value="none">
+          Original
+        </option>{#each PAPER_IMAGE_FILTER_IDS as id (id)}<option value={id}>
+            {PAPER_IMAGE_FILTERS[id].name}
+          </option>{/each}
+      </select>
     </div>
     <div id="paper-image-controls"></div>
   </div>
@@ -288,7 +299,9 @@
       onclick={() => {
         error = "";
         void onretry();
-      }}>Retry</button
+      }}
     >
+      Retry
+    </button>
   </div>
 </div>

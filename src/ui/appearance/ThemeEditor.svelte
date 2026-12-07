@@ -37,8 +37,8 @@
     {editing ? `Edit “${draft.name}”` : "Create theme"}
   </h4>
   <div class="custom-theme-fields">
-    <label class="custom-theme-field" for="custom-name"
-      ><span class="custom-theme-field__label">Name</span>
+    <label class="custom-theme-field" for="custom-name">
+      <span class="custom-theme-field__label">Name</span>
       <input
         class="control__input"
         id="custom-name"
@@ -57,9 +57,9 @@
     <div class="custom-theme-color-fields">
       {#each fields as field (field.key)}
         <div class="custom-color-field">
-          <label class="custom-color-label" for={"custom-" + field.key}
-            >{field.label}</label
-          >
+          <label class="custom-color-label" for={"custom-" + field.key}>
+            {field.label}
+          </label>
           <div class="custom-color-picker-wrap">
             <input
               type="color"
@@ -104,8 +104,10 @@
     <button
       class="primary-action custom-theme-specimen__action"
       id="custom-preview-action"
-      type="button">Accent</button
+      type="button"
     >
+      Accent
+    </button>
   </div>
   <p class="control__hint" id="custom-draft-note">
     {valid
@@ -123,14 +125,18 @@
       id="custom-save"
       type="button"
       disabled={busy || !valid || !draft.name.trim()}
-      onclick={onsave}>{editing ? "Save changes" : "Save theme"}</button
+      onclick={onsave}
     >
+      {editing ? "Save changes" : "Save theme"}
+    </button>
     <button
       class="btn btn--ghost"
       id="custom-cancel"
       type="button"
       disabled={busy}
-      onclick={oncancel}>Cancel</button
+      onclick={oncancel}
     >
+      Cancel
+    </button>
   </div>
 </div>

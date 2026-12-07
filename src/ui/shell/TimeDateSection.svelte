@@ -119,8 +119,8 @@
         <div class="drawer__control-label">Time Format</div>
       </div>
       <div class="segmented" role="radiogroup" aria-label="Time format">
-        <label class="segmented-item"
-          ><input
+        <label class="segmented-item">
+          <input
             type="radio"
             name="twentyFourHour"
             data-setting="twentyFourHour"
@@ -129,10 +129,10 @@
             onchange={(e) => {
               save({ twentyFourHour: e.currentTarget.value === "true" });
             }}
-          /><span class="segmented-btn">24h</span></label
-        >
-        <label class="segmented-item"
-          ><input
+          /><span class="segmented-btn">24h</span>
+        </label>
+        <label class="segmented-item">
+          <input
             type="radio"
             name="twentyFourHour"
             data-setting="twentyFourHour"
@@ -141,8 +141,8 @@
             onchange={(e) => {
               save({ twentyFourHour: e.currentTarget.value === "true" });
             }}
-          /><span class="segmented-btn">12h</span></label
-        >
+          /><span class="segmented-btn">12h</span>
+        </label>
       </div>
     </div>
 
@@ -225,9 +225,9 @@
                 save({ showWeekday: e.currentTarget.checked });
               }}
             />
-            <span class="toggle__track"
-              ><span class="toggle__thumb"></span></span
-            >
+            <span class="toggle__track">
+              <span class="toggle__thumb"></span>
+            </span>
           </label>
         </div>
       </div>
@@ -249,9 +249,9 @@
                 save({ showMonth: e.currentTarget.checked });
               }}
             />
-            <span class="toggle__track"
-              ><span class="toggle__thumb"></span></span
-            >
+            <span class="toggle__track">
+              <span class="toggle__thumb"></span>
+            </span>
           </label>
         </div>
       </div>
@@ -273,9 +273,9 @@
                 save({ showDay: e.currentTarget.checked });
               }}
             />
-            <span class="toggle__track"
-              ><span class="toggle__thumb"></span></span
-            >
+            <span class="toggle__track">
+              <span class="toggle__thumb"></span>
+            </span>
           </label>
         </div>
       </div>
@@ -297,9 +297,9 @@
                 save({ showYear: e.currentTarget.checked });
               }}
             />
-            <span class="toggle__track"
-              ><span class="toggle__thumb"></span></span
-            >
+            <span class="toggle__track">
+              <span class="toggle__thumb"></span>
+            </span>
           </label>
         </div>
       </div>
@@ -363,8 +363,8 @@
         aria-label="Temperature unit"
         aria-describedby="weather-options-hint"
       >
-        <label class="segmented-item"
-          ><input
+        <label class="segmented-item">
+          <input
             type="radio"
             name="weatherUnits"
             disabled={!snapshot.settings.showWeather}
@@ -374,10 +374,10 @@
             onchange={(e) => {
               save({ weatherUnits: e.currentTarget.value as "c" | "f" });
             }}
-          /><span class="segmented-btn">°C</span></label
-        >
-        <label class="segmented-item"
-          ><input
+          /><span class="segmented-btn">°C</span>
+        </label>
+        <label class="segmented-item">
+          <input
             type="radio"
             name="weatherUnits"
             disabled={!snapshot.settings.showWeather}
@@ -387,16 +387,16 @@
             onchange={(e) => {
               save({ weatherUnits: e.currentTarget.value as "c" | "f" });
             }}
-          /><span class="segmented-btn">°F</span></label
-        >
+          /><span class="segmented-btn">°F</span>
+        </label>
       </div>
     </div>
 
     <div class="drawer__row modal__option-row weather-location-row">
       <div>
-        <label class="drawer__control-label" for="settings-weather-location"
-          >Location</label
-        >
+        <label class="drawer__control-label" for="settings-weather-location">
+          Location
+        </label>
       </div>
       <input
         class="control__input"
@@ -433,8 +433,10 @@
         type="button"
         onclick={() => {
           void retryWeather();
-        }}>Retry weather</button
+        }}
       >
+        Retry weather
+      </button>
       <p class="control__hint">
         Or enter a city above without device-location access.
       </p>

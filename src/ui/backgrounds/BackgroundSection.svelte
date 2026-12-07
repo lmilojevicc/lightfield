@@ -224,8 +224,8 @@
       aria-label="Choose a background"
     >
       <div class="background-sources" data-background-grid="personal">
-        <label class="bg-card bg-none-row" data-bg-card="none"
-          ><input
+        <label class="bg-card bg-none-row" data-bg-card="none">
+          <input
             type="radio"
             name="background"
             value="none"
@@ -235,10 +235,10 @@
             onchange={() => {
               select("none");
             }}
-          /><span class="bg-card__body"
-            ><span class="bg-card__name">Plain · theme color</span></span
-          ></label
-        >
+          /><span class="bg-card__body">
+            <span class="bg-card__name">Plain · theme color</span>
+          </span>
+        </label>
         <LocalImageControls
           {tunerTarget}
           {tunerFeedback}
@@ -251,9 +251,9 @@
         />
       </div>
       <h4 class="background-effects-heading">Collections &amp; Shaders</h4>
-      <label class="visually-hidden" for="background-filter"
-        >Search effects</label
-      >
+      <label class="visually-hidden" for="background-filter">
+        Search effects
+      </label>
       <input
         class="settings-filter"
         id="background-filter"
@@ -306,9 +306,9 @@
                 onclick={() => {
                   toggle(collection.id);
                 }}
-                ><span class="bg-collection__name">{collection.name}</span
-                ></button
               >
+                <span class="bg-collection__name">{collection.name}</span>
+              </button>
               {#if collection.link}<a
                   use:attachToTuner={collection.ids.includes(
                     settings.background,
@@ -325,8 +325,10 @@
                         ? "https://github.com/vansh-nagar/Pixel-Perfect"
                         : collection.link.href}
                   target="_blank"
-                  rel="noopener noreferrer">Source ↗</a
-                >{/if}
+                  rel="noopener noreferrer"
+                >
+                  Source ↗
+                </a>{/if}
             </h4>
             <div
               class="bg-collection__body"
@@ -351,19 +353,19 @@
                         select(id);
                       }}
                     />
-                    <span class="bg-card__body"
-                      ><span class="bg-card__preview" aria-hidden="true"
-                        ><img
+                    <span class="bg-card__body">
+                      <span class="bg-card__preview" aria-hidden="true">
+                        <img
                           class="bg-card__preview-img"
                           src={resolveAsset(`previews/${id}.webp`)}
                           alt=""
                           loading="lazy"
                           decoding="async"
-                        /></span
-                      ><span class="bg-card__name"
-                        >{getBackgroundDescriptor(id).name}</span
-                      ><span class="bg-card__selected">Selected</span></span
-                    >
+                        />
+                      </span><span class="bg-card__name">
+                        {getBackgroundDescriptor(id).name}
+                      </span><span class="bg-card__selected">Selected</span>
+                    </span>
                   </label>
                 {/each}
               </div>
@@ -392,16 +394,20 @@
           onclick={() => {
             error = "";
             void onretry();
-          }}>Retry</button
+          }}
         >
+          Retry
+        </button>
       </div>
       <button
         class="btn"
         id="effect-tune"
         type="button"
         hidden={!scope}
-        onclick={onopen}>{descriptor.name} settings</button
+        onclick={onopen}
       >
+        {descriptor.name} settings
+      </button>
       <div id="background-controls-home" hidden inert bind:this={home}>
         <div
           class="background-controls"
@@ -432,10 +438,11 @@
               (settings.background === "local-image" &&
                 !snapshot.imageMutationsAvailable)}
             onclick={reset}
-            >{settings.background === "local-image"
-              ? "Reset filter"
-              : "Reset effect"}</button
           >
+            {settings.background === "local-image"
+              ? "Reset filter"
+              : "Reset effect"}
+          </button>
         </div>
       </div>
     </div>
